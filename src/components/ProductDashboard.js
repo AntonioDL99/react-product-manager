@@ -22,7 +22,7 @@ function ProductDashboard() {
 
   useEffect(() => {
     console.log('Prodotti aggiornati:', products.length);
-  }, []);
+  }, [products]);
 
   const handleAddProduct = (newProduct) => {
     const productWithId = {
@@ -31,12 +31,13 @@ function ProductDashboard() {
       available: true,
     };
 
-    products.push(productWithId);
-    setProducts(products);
+    setProducts((prev) => {
+      const newArrayProducts = [...prev, productWithId];
+      setNotification(`Prodotto aggiunto! Totale prodotti: ${newArrayProducts.length}`);
+      return newArrayProducts;
+    } );
 
-    setTimeout(() => {
-      setNotification(`Prodotto aggiunto! Totale prodotti: ${products.length}`);
-    }, 500);
+    
 
     setTimeout(() => {
       setNotification('');
@@ -51,7 +52,7 @@ function ProductDashboard() {
   const handleToggleAvailability = (productId) => {
     const updated = products.map((p) => {
       if (p.id === productId) {
-        return { ...p, available: p.available };
+        return { ...p, available: !p.available };
       }
       return p;
     });
@@ -72,11 +73,11 @@ function ProductDashboard() {
 
   const getFilteredProducts = () => {
     let filtered = products.filter((p) =>
-      p.name.includes(filterText)
+      p.name.toLowerCase().includes(filterText.toLowerCase())
     );
 
     if (sortByPrice) {
-      filtered = [...filtered].sort((a, b) => a.price - b.price);
+      filtered = [...filtered].sort((a, b) => parseInt(a.price) - parseInt(b.price));
     }
 
     return filtered;

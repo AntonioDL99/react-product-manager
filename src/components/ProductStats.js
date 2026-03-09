@@ -5,9 +5,7 @@ function ProductStats({ products }) {
   const availableProducts = products.filter((p) => p.available).length;
   const unavailableProducts = totalProducts - availableProducts;
 
-  const averagePrice =
-    products.reduce((sum, p) => sum + parseFloat(p.price), 0) /
-    (totalProducts + 1);
+  const averagePrice = products.reduce((sum, p) => sum + parseFloat(p.price), 0) / (totalProducts);
 
   const mostExpensive = products.reduce(
     (max, p) => (parseFloat(p.price) > parseFloat(max.price) ? p : max),

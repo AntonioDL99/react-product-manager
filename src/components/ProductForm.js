@@ -8,6 +8,8 @@ function ProductForm({ onAddProduct }) {
   const [price, setPrice] = useState('');
 
   const handleSubmit = (e) => {
+    e.preventDefault();
+    
     if (!name.trim() || !price) {
       alert('Compila tutti i campi!');
       return;

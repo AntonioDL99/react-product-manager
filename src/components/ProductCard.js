@@ -28,8 +28,7 @@ function ProductCard({ product, onRemove, onToggleAvailability }) {
       <div className="product-card-actions">
         <button
           className="btn btn-toggle"
-          onClick={handleToggleClick}
-        >
+          onClick={handleToggleClick}>
           {available ? 'Segna Non Disponibile' : 'Segna Disponibile'}
         </button>
         <button

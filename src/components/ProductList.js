@@ -16,6 +16,7 @@ function ProductList({ products, onDelete, onToggleAvailability }) {
       <div className="product-grid">
         {products.map((product) => (
           <ProductCard
+            key={product.id}
             product={product}
             onRemove={onDelete}
             onToggleAvailability={onToggleAvailability}
